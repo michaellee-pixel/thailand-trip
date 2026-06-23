@@ -1,0 +1,270 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bangkok · Krabi · Koh Lanta — Family Trip</title>
+<style>
+:root{--teal:#1d9b8a;--dark:#0f4c4a;--coral:#ff6f59;--sun:#ffc24b;--pink:#c026a0;--ink:#243530}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Helvetica Neue',Arial,sans-serif;color:var(--ink);background:#eef3f1;line-height:1.5}
+.wrap{max-width:1000px;margin:0 auto;background:#fff;box-shadow:0 0 40px rgba(0,0,0,.08)}
+.nav{position:sticky;top:0;z-index:50;background:rgba(15,76,74,.97);backdrop-filter:blur(6px);display:flex;gap:4px;flex-wrap:wrap;padding:10px 18px}
+.nav a{color:#cdeee7;text-decoration:none;font-size:13px;font-weight:700;padding:6px 11px;border-radius:8px}
+.nav a:hover{background:rgba(255,255,255,.14);color:#fff}
+.hero{position:relative;height:360px;overflow:hidden;color:#fff}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .ov{position:absolute;inset:0;background:linear-gradient(120deg,rgba(15,76,74,.92),rgba(29,155,138,.5) 60%,rgba(29,155,138,.1))}
+.hero .in{position:absolute;bottom:0;padding:32px 34px}
+.kick{display:inline-block;background:var(--coral);font-size:12px;font-weight:800;letter-spacing:3px;text-transform:uppercase;padding:5px 13px;border-radius:20px}
+.hero h1{font-size:48px;line-height:1.02;margin:12px 0 8px;font-weight:800;text-shadow:0 2px 14px rgba(0,0,0,.3)}
+.hero .sub{font-size:17px;max-width:640px;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+section{padding:10px 34px}
+h2{font-size:23px;color:var(--dark);margin:30px 0 4px;padding-bottom:6px;border-bottom:3px solid var(--sun)}
+.intro{color:#5a6b65;font-size:14px;margin:6px 0 14px}
+.grid{display:grid;gap:13px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:1fr 1fr}
+.card{border:1px solid #e2ebe7;border-radius:13px;overflow:hidden;background:#fff;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(0,0,0,.1)}
+.card img{width:100%;height:150px;object-fit:cover;display:block}
+.card figcaption{padding:11px 13px}
+.card b{font-size:15.5px;color:var(--dark);display:block}
+.card p{font-size:13px;color:#4a4147;margin-top:4px}
+.card .where{font-size:11px;text-transform:uppercase;letter-spacing:.5px;font-weight:800;display:block}
+.card .rate{margin-top:7px;font-weight:800;color:var(--dark);font-size:15px}
+.pink{color:var(--pink)}.teal{color:var(--teal)}
+.where.teal{margin-bottom:2px}
+.flow{background:linear-gradient(135deg,#fff0f6,#fff7e8);border:2px dashed #ff7eb6;border-radius:12px;padding:13px 16px;margin-top:13px;font-size:13.5px;color:#7a5a68}
+.flow b{color:var(--pink)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+th{background:var(--dark);color:#fff;text-align:left;padding:9px 11px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+td{padding:8px 11px;border-bottom:1px solid #e6efeb;vertical-align:top}
+tr:nth-child(even) td{background:#f5faf8}
+td.r{text-align:right;white-space:nowrap;font-weight:800;color:#0f6f66}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}
+.fbtn{border:1.5px solid #cfe0db;background:#fff;color:var(--dark);font-weight:700;font-size:13px;padding:7px 14px;border-radius:20px;cursor:pointer;transition:.15s}
+.fbtn:hover{border-color:var(--teal)}
+.fbtn.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+.day{border:1px solid #e3efeb;border-left:6px solid var(--teal);border-radius:11px;background:#fbfdfc;margin-bottom:12px;overflow:hidden}
+.day.silly{border-left-color:var(--coral)}
+.day.hide{display:none}
+.dhead{width:100%;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:none;border:0;text-align:left;cursor:pointer;padding:14px 16px;font-family:inherit}
+.dnum{background:var(--teal);color:#fff;font-size:11px;font-weight:800;letter-spacing:1px;padding:3px 10px;border-radius:11px;text-transform:uppercase}
+.day.silly .dnum{background:var(--coral)}
+.dtitle{font-size:17px;font-weight:800;color:#14403c}
+.stay{font-size:12px;color:#8a958f;margin-left:auto;margin-right:6px}
+.chev{font-size:22px;color:var(--teal);font-weight:700;line-height:1;transition:transform .2s}
+.day.open .chev{transform:rotate(45deg)}
+.dbody{display:none;padding:0 16px 16px;gap:16px}
+.day.open .dbody{display:flex}
+.dphoto{flex:0 0 230px;width:230px;height:165px;object-fit:cover;border-radius:9px;cursor:pointer}
+.rows{flex:1}
+.row{margin-top:7px;font-size:14px;color:#3d4d48;display:flex;gap:9px}
+.lab{flex:0 0 76px;font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#fff;border-radius:4px;padding:2px 6px;text-align:center;height:fit-content}
+.lab.m{background:var(--sun);color:#5a3d00}.lab.l{background:#5fb0d6}.lab.a{background:#3a7d74}.lab.e{background:var(--teal)}
+.day.silly .lab.e{background:var(--coral)}
+.tip{background:#eef7f4;border-left:6px solid var(--teal);border-radius:8px;padding:13px 16px;margin:16px 0;font-size:13.5px}
+.tip b{color:#0f6f66}.tip ul{margin:6px 0 0 18px}.tip li{margin-bottom:5px}
+.foot{text-align:center;font-size:12px;color:#9aa5a0;padding:20px 34px 34px}
+a.inline{color:#0f6f66}
+#lb{display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.86);align-items:center;justify-content:center;cursor:zoom-out;padding:20px}
+#lb img{max-width:96%;max-height:92%;border-radius:8px;box-shadow:0 10px 50px rgba(0,0,0,.6)}
+#lb .x{position:absolute;top:18px;right:24px;color:#fff;font-size:34px;font-weight:300}
+@media(max-width:720px){.g3,.g2{grid-template-columns:1fr}.dbody{flex-direction:column}.dphoto{width:100%;flex:none;height:200px}.hero h1{font-size:34px}.stay{margin-left:0;width:100%}}
+</style></head><body>
+<div class="wrap">
+
+<nav class="nav">
+  <a href="#silly">Silly Bangkok</a>
+  <a href="#eat">Eat</a>
+  <a href="#stay">Stay</a>
+  <a href="#dive">Diving</a>
+  <a href="#days">Day by day</a>
+</nav>
+
+<header class="hero">
+  <img src="https://lh3.googleusercontent.com/place-photos/AJRVUZNq64F6CsxXN2OOWhboUjF8fDdFxilxVP4b90wJ6oHTcoy-dQVR26DvubR8a02bPdsD08-14wdgifhl_TyoM_2bwxT8EaLfOH4ZqkuDsDAS_Kk1h3jszl7BU7xoLRXFwriWo4kZ7T-QSCdvAQ=s4800-w800-h600" alt="">
+  <div class="ov"></div>
+  <div class="in">
+    <span class="kick">Easter &middot; Thailand &middot; 4 Families</span>
+    <h1>Bangkok, Krabi<br>&amp; Koh Lanta</h1>
+    <div class="sub">10 days of temples, soft play, gloriously silly city stunts, island-hopping &amp; beach bungalows. Tap any day to open it, any photo to enlarge.</div>
+  </div>
+</header>
+
+<section id="silly">
+  <h2>Gloriously Silly Bangkok</h2>
+  <p class="intro">The stuff the kids (and you) will talk about for years.</p>
+  <div class="grid g3"><figure class="card" onclick="lb('https://lh3.googleusercontent.com/place-photos/AJRVUZONOTJZ1YMuOWJ5_-YCa02MbHtfCT7zpXn-80--xa0Fmkjlpxnw6thd1CVA0I3HB7xuyVHr71O0IhowvpUuUtHZQdvLoc0_S1F5pV4QRPdGbVY453w6WfstPCZokdQ4VVHPy_SB-AEnodIIXnRYGY0l=s4800-w800-h600')"><img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZONOTJZ1YMuOWJ5_-YCa02MbHtfCT7zpXn-80--xa0Fmkjlpxnw6thd1CVA0I3HB7xuyVHr71O0IhowvpUuUtHZQdvLoc0_S1F5pV4QRPdGbVY453w6WfstPCZokdQ4VVHPy_SB-AEnodIIXnRYGY0l=s4800-w800-h600" alt=""><figcaption><b class="pink">Unicorn Caf&#233;</b><p>A rainbow threw up &#8212; in the best way. Perch on giant plush unicorns and drink technicolour shakes. Pure five-year-old heaven.</p><span class="where pink">Sathorn &middot; 10 min from your hotel</span></figcaption></figure><figure class="card" onclick="lb('https://lh3.googleusercontent.com/place-photos/AJRVUZP-6YPeVZE7OxpyRxJpebsTQhPb7Tw9_Gk9X9HhxLZBfYIPocmeT2LABJqiOKmjE5pf_0C-brhvsSa-6n1QrbGBo03Y8h16FgVktUgIug5i4BjbCseZLcHHgoxtECWZ9_41JH3vqPwXZe6_hw=s4800-w800-h600')"><img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZP-6YPeVZE7OxpyRxJpebsTQhPb7Tw9_Gk9X9HhxLZBfYIPocmeT2LABJqiOKmjE5pf_0C-brhvsSa-6n1QrbGBo03Y8h16FgVktUgIug5i4BjbCseZLcHHgoxtECWZ9_41JH3vqPwXZe6_hw=s4800-w800-h600" alt=""><figcaption><b class="pink">Mahanakhon SkyWalk</b><p>Step onto a glass floor 78 storeys up and try not to scream. Best at sunset, the whole city under your feet.</p><span class="where pink">Silom &middot; book ahead</span></figcaption></figure><figure class="card" onclick="lb('https://lh3.googleusercontent.com/place-photos/AJRVUZNq8JhhssqvyCsikhAgezjL3PYXHcHpK1ahi2SIFFlJzMndaAZKf6eqCvrfHosJzGyrnFi_jWjRDhVkLr7Tp9Ocw3HIjTxj8wlYZe8c4IQrgfnH53dHwhewjxIvd74-_xfxXEnzjPQVVxz7eUcxuZH01w=s4800-w800-h600')"><img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZNq8JhhssqvyCsikhAgezjL3PYXHcHpK1ahi2SIFFlJzMndaAZKf6eqCvrfHosJzGyrnFi_jWjRDhVkLr7Tp9Ocw3HIjTxj8wlYZe8c4IQrgfnH53dHwhewjxIvd74-_xfxXEnzjPQVVxz7eUcxuZH01w=s4800-w800-h600" alt=""><figcaption><b class="pink">Maeklong Railway Market</b><p>A full-size train squeezes through a packed market &#8212; vendors yank back their awnings seconds before it rumbles past your nose. Bonkers.</p><span class="where pink">Half-day trip</span></figcaption></figure></div>
+  <div class="flow"><b>Plus:</b> an indoor surf machine at <b>Flow House</b> (Sukhumvit 26). And the vintage night market, giant Reclining Buddha, glowing glass-stupa temple &amp; a monk chat are all in the day plan below.</div>
+</section>
+
+<section id="eat">
+  <h2>Eat well &#8212; kid-friendly Michelin</h2>
+  <p class="intro">Shared-plates Thai the whole table will love &#8212; no tasting-menu fuss, kids welcome.</p>
+  <div class="grid g2"><figure class="card" onclick="lb('https://lh3.googleusercontent.com/place-photos/AJRVUZOuo9vYVHV9kx0g9xp4MYgsH8667xf1t3cct408M_1yYzS2Gh8Qcs9gPokQ-JN_nm_nMIHAXtjrVGiTwOJh9QcWpjERwyLeNpwTjDwZgtzs7w96_vW20c7i6YfE9tBP-G5DobKxCMbJ6JmeKA=s4800-w800-h600')"><img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZOuo9vYVHV9kx0g9xp4MYgsH8667xf1t3cct408M_1yYzS2Gh8Qcs9gPokQ-JN_nm_nMIHAXtjrVGiTwOJh9QcWpjERwyLeNpwTjDwZgtzs7w96_vW20c7i6YfE9tBP-G5DobKxCMbJ6JmeKA=s4800-w800-h600" alt=""><figcaption><b class="teal">Supanniga Eating Room &middot; Tha Tien</b><p>Riverside Michelin-listed Thai from grandma&#8217;s recipes, looking across to Wat Arun. Your temple-day lunch &#8212; book ahead.</p><span class="where teal">Day 2 &middot; by Wat Pho</span></figcaption></figure>
+<figure class="card" onclick="lb('https://lh3.googleusercontent.com/place-photos/AJRVUZOZdrs2A51_MQvBn0LU0XJFTXHShEAEcs5a-eAy1eEImxFTKkjT7Z8bx0jYUFNtxqrQjZEx-xF7RojtYaHw7KVzVikGqKDEAI0zPBwPxb07cMH_4pEeNNOVZdncmxaXoHoU3O7dKvoIZmjVSg=s4800-w800-h600')"><img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZOZdrs2A51_MQvBn0LU0XJFTXHShEAEcs5a-eAy1eEImxFTKkjT7Z8bx0jYUFNtxqrQjZEx-xF7RojtYaHw7KVzVikGqKDEAI0zPBwPxb07cMH_4pEeNNOVZdncmxaXoHoU3O7dKvoIZmjVSg=s4800-w800-h600" alt=""><figcaption><b class="teal">Prachak Roasted Duck</b><p>Century-old, no-frills duck &amp; crispy pork over rice &#8212; dirt cheap &amp; delicious, minutes from the hotel &amp; SkyWalk. Go early.</p><span class="where teal">Day 3 &middot; Bang Rak</span></figcaption></figure></div>
+</section>
+
+<section id="stay">
+  <h2>Where you stay</h2>
+  <p class="intro">Each family books their own room(s). Indicative rates per room, per night (Easter, dodging Songkran), breakfast included. ~ 45 THB to £1.</p>
+  <div class="grid g3"><figure class="card" onclick="lb('https://lh3.googleusercontent.com/place-photos/AJRVUZPevGeiJlwvms7yg2X4vsZxPh2QBTtM9g6slUM5uw2ZStPLSOAJm99_iGrhP2IqSfCfeRdQDaG9dgNSBa32IkuhV830Xd0BOE6V_wJF6bE5tYc-1fzF5JBrEvtZo3apKCbx0sOGhsuWsxv2sQ=s4800-w800-h600')"><img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZPevGeiJlwvms7yg2X4vsZxPh2QBTtM9g6slUM5uw2ZStPLSOAJm99_iGrhP2IqSfCfeRdQDaG9dgNSBa32IkuhV830Xd0BOE6V_wJF6bE5tYc-1fzF5JBrEvtZo3apKCbx0sOGhsuWsxv2sQ=s4800-w800-h600" alt=""><figcaption><span class="where teal">Nights 1&#8211;3 &middot; Bangkok</span><b>Eastin Grand Sathorn</b><p>Big pool, on the Skytrain so you skip the traffic. Central, near us.</p><div class="rate">&#3647;4,200 / night (~£93)</div></figcaption></figure><figure class="card" onclick="lb('https://lh3.googleusercontent.com/place-photos/AJRVUZNZO99HVtXxfafKbcVfvbI3oQ9fHfvjIqAJXVaFbz_XoPmOKc3pdCgyKFvdPXEtUGxlspf0p4G6BwBNinli0NW2LD5vEjBdil3jEIm1zhYfuq1oWiHxJjJRxLG5R-dg4FnlTUe77RUa54ZbGA=s4800-w800-h600')"><img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZNZO99HVtXxfafKbcVfvbI3oQ9fHfvjIqAJXVaFbz_XoPmOKc3pdCgyKFvdPXEtUGxlspf0p4G6BwBNinli0NW2LD5vEjBdil3jEIm1zhYfuq1oWiHxJjJRxLG5R-dg4FnlTUe77RUa54ZbGA=s4800-w800-h600" alt=""><figcaption><span class="where teal">Nights 4&#8211;6 &middot; Ao Nang</span><b>Holiday Inn Resort Ao Nang</b><p>Family rooms + kids&#8217; water park. Base for the island day-trips.</p><div class="rate">&#3647;4,800 / night (~£107)</div></figcaption></figure><figure class="card" onclick="lb('https://lh3.googleusercontent.com/place-photos/AJRVUZOSfj1bqzdxDZoPpUWemmrup9ldohyPhELhNVHia2tXU48vujYjZKi3M7hP-HSpGj5MOutJViHCdYqmeyj_rStfOTK4Tm2442setlb8l7QqwalcRpskH05r0vQrcPfkmt06b2Dx93Bh6Y5rpAk=s4800-w800-h600')"><img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZOSfj1bqzdxDZoPpUWemmrup9ldohyPhELhNVHia2tXU48vujYjZKi3M7hP-HSpGj5MOutJViHCdYqmeyj_rStfOTK4Tm2442setlb8l7QqwalcRpskH05r0vQrcPfkmt06b2Dx93Bh6Y5rpAk=s4800-w800-h600" alt=""><figcaption><span class="where teal">Nights 7&#8211;9 &middot; Koh Lanta</span><b>Long Beach Chalet</b><p>Authentic beachfront villas in the village. Dive shops next door.</p><div class="rate">&#3647;4,500 / night (~£100)</div></figcaption></figure></div>
+  <p class="intro" style="margin-top:8px">Long Beach Chalet: <a class="inline" href="http://www.longbeachchalet.net/">longbeachchalet.net</a>. Domestic Bangkok&#8211;Krabi flights ~&#3647;3,600pp (~£80) return, on top.</p>
+</section>
+
+<section id="dive">
+  <h2>Optional extras &#8212; diving &amp; trips</h2>
+  <p class="intro">Per person, indicative, booked online ahead. Dive shops sit right on Long Beach.</p>
+  <table>
+    <tr><th>Trip</th><th>Who / notes</th><th style="text-align:right">Price pp</th></tr>
+    <tr><td><b>Scuba &#8212; fun dives</b> (2 dives, Koh Haa)</td><td>Certified divers. Caves, turtles, reef. + park fee &#3647;600.</td><td class="r">~&#3647;3,150 (~£70)</td></tr>
+    <tr><td><b>Scuba &#8212; try a dive</b> (Discover Scuba)</td><td>No licence, with instructor. <b>Age 10+</b>.</td><td class="r">~&#3647;4,050 (~£90)</td></tr>
+    <tr><td><b>Big-stuff day</b> (Hin Daeng/Muang)</td><td>Advanced divers. Whale sharks &amp; mantas possible.</td><td class="r">~&#3647;3,950 (~£105)</td></tr>
+    <tr><td><b>Snorkel day &#8212; Koh Haa</b></td><td>Turtles &amp; baby blacktips. Usually age 10+.</td><td class="r">~&#3647;2,500 (~£55)</td></tr>
+    <tr><td><b>Phi Phi &amp; Maya Bay</b> (speedboat)</td><td>Big day out. Stunning but busy.</td><td class="r">~&#3647;1,300&#8211;1,800</td></tr>
+  </table>
+</section>
+
+<section id="days">
+  <h2>Day by day</h2>
+  <p class="intro">Filter by where you are, then tap a day to open it.</p>
+  <div class="filters">
+    <button class="fbtn active" onclick="filt(this,'all')">All 10 days</button>
+    <button class="fbtn" onclick="filt(this,'bangkok')">Bangkok</button>
+    <button class="fbtn" onclick="filt(this,'krabi')">Krabi &amp; Ao Nang</button>
+    <button class="fbtn" onclick="filt(this,'lanta')">Koh Lanta</button>
+  </div>
+  <div class="day open" data-region="bangkok">
+  <button class="dhead" onclick="tog(this)" aria-expanded="true">
+    <span class="dnum">Day 1</span>
+    <span class="dtitle">Land in Bangkok</span>
+    <span class="stay">Eastin Grand Sathorn</span>
+    <span class="chev">+</span>
+  </button>
+  <div class="dbody">
+    <img class="dphoto" loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZPevGeiJlwvms7yg2X4vsZxPh2QBTtM9g6slUM5uw2ZStPLSOAJm99_iGrhP2IqSfCfeRdQDaG9dgNSBa32IkuhV830Xd0BOE6V_wJF6bE5tYc-1fzF5JBrEvtZo3apKCbx0sOGhsuWsxv2sQ=s4800-w800-h600" alt="" onclick="lb(this.src)">
+    <div class="rows"><div class="row"><span class="lab m">Morning</span><span>Arrive, minivans to the hotel, check in.</span></div><div class="row"><span class="lab l">Lunch</span><span>Easy bite at the hotel.</span></div><div class="row"><span class="lab a">Afternoon</span><span>Pool, to beat the jet-lag.</span></div><div class="row"><span class="lab e">Evening</span><span>Dinner at <b>The Island Bangkok</b> &#8212; or ease into the silliness with rainbow everything at the <b>Unicorn Caf&#233;</b> (10 min away).</span></div></div>
+  </div>
+</div><div class="day" data-region="bangkok">
+  <button class="dhead" onclick="tog(this)" aria-expanded="false">
+    <span class="dnum">Day 2</span>
+    <span class="dtitle">Temples, a monk &amp; a vintage market</span>
+    <span class="stay">Eastin Grand Sathorn</span>
+    <span class="chev">+</span>
+  </button>
+  <div class="dbody">
+    <img class="dphoto" loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZMW9AWMJTbbfQkeXR3c2GzRwF_pRWVGkL582bZBvIvde-3MDJ9FO8TPsAhOGVYfhjk69SiG8PU_YQQ0Qg9lv7b1s8vwo8aqA9tfjJqGEU9um_vehEJzVmqBmXXvHqtv5-_BmIQ15BIZ24kh76U=s4800-w800-h600" alt="" onclick="lb(this.src)">
+    <div class="rows"><div class="row"><span class="lab m">Morning</span><span><b>Wat Pho</b> (Reclining Buddha) at 8:30, then cross-river ferry to <b>Wat Arun</b>.</span></div><div class="row"><span class="lab l">Lunch</span><span><b>Supanniga Eating Room</b> (Tha Tien) &#8212; riverside Michelin Thai with Wat Arun views, right by the temples. Book ahead.</span></div><div class="row"><span class="lab a">Afternoon</span><span><b>Monk chat &amp; meditation</b> at Wat Mahathat; pool break.</span></div><div class="row"><span class="lab e">Evening</span><span><b>Rot Fai vintage night market</b> &#8212; street-food dinner + second-hand treasure.</span></div></div>
+  </div>
+</div><div class="day silly" data-region="bangkok">
+  <button class="dhead" onclick="tog(this)" aria-expanded="false">
+    <span class="dnum">Day 3</span>
+    <span class="dtitle">Soft play, a glass floor &amp; a very silly dinner</span>
+    <span class="stay">Eastin Grand Sathorn</span>
+    <span class="chev">+</span>
+  </button>
+  <div class="dbody">
+    <img class="dphoto" loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZP-6YPeVZE7OxpyRxJpebsTQhPb7Tw9_Gk9X9HhxLZBfYIPocmeT2LABJqiOKmjE5pf_0C-brhvsSa-6n1QrbGBo03Y8h16FgVktUgIug5i4BjbCseZLcHHgoxtECWZ9_41JH3vqPwXZe6_hw=s4800-w800-h600" alt="" onclick="lb(this.src)">
+    <div class="rows"><div class="row"><span class="lab m">Morning</span><span><b>MELAND</b> indoor play world at Siam Paragon &#8212; zipline, go-karts, slides.</span></div><div class="row"><span class="lab l">Lunch</span><span>Siam Paragon food hall &#8212; huge choice, kid-friendly.</span></div><div class="row"><span class="lab a">Afternoon</span><span><b>Wat Paknam</b> &#8212; colossal Buddha &amp; emerald glass-ceiling stupa.</span></div><div class="row"><span class="lab e">Evening</span><span>Onto the glass floor 78 storeys up at the <b>Mahanakhon SkyWalk</b> at sunset, then <b>Prachak Roasted Duck</b> nearby &#8212; a cheap, brilliant century-old duck institution.</span></div></div>
+  </div>
+</div><div class="day" data-region="krabi">
+  <button class="dhead" onclick="tog(this)" aria-expanded="false">
+    <span class="dnum">Day 4</span>
+    <span class="dtitle">Fly to Krabi, into Ao Nang</span>
+    <span class="stay">Holiday Inn Resort Ao Nang</span>
+    <span class="chev">+</span>
+  </button>
+  <div class="dbody">
+    <img class="dphoto" loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZNZO99HVtXxfafKbcVfvbI3oQ9fHfvjIqAJXVaFbz_XoPmOKc3pdCgyKFvdPXEtUGxlspf0p4G6BwBNinli0NW2LD5vEjBdil3jEIm1zhYfuq1oWiHxJjJRxLG5R-dg4FnlTUe77RUa54ZbGA=s4800-w800-h600" alt="" onclick="lb(this.src)">
+    <div class="rows"><div class="row"><span class="lab m">Morning</span><span>Minivans to the airport, ~1h20 flight to Krabi, transfer to the resort.</span></div><div class="row"><span class="lab l">Lunch</span><span>On the way / poolside.</span></div><div class="row"><span class="lab a">Afternoon</span><span>Straight into the pool &amp; kids&#8217; water park.</span></div><div class="row"><span class="lab e">Evening</span><span>Dinner at <b>Kodam Kitchen</b> &#8212; fresh Southern Thai &amp; seafood.</span></div></div>
+  </div>
+</div><div class="day" data-region="krabi">
+  <button class="dhead" onclick="tog(this)" aria-expanded="false">
+    <span class="dnum">Day 5</span>
+    <span class="dtitle">Four Islands by longtail</span>
+    <span class="stay">Holiday Inn Resort Ao Nang</span>
+    <span class="chev">+</span>
+  </button>
+  <div class="dbody">
+    <img class="dphoto" loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZNq64F6CsxXN2OOWhboUjF8fDdFxilxVP4b90wJ6oHTcoy-dQVR26DvubR8a02bPdsD08-14wdgifhl_TyoM_2bwxT8EaLfOH4ZqkuDsDAS_Kk1h3jszl7BU7xoLRXFwriWo4kZ7T-QSCdvAQ=s4800-w800-h600" alt="" onclick="lb(this.src)">
+    <div class="rows"><div class="row"><span class="lab m">Morning</span><span>Private longtails to Phra Nang, Poda, Chicken &amp; Tup &#8212; swim &amp; snorkel.</span></div><div class="row"><span class="lab l">Lunch</span><span>Beach lunch on the islands.</span></div><div class="row"><span class="lab a">Afternoon</span><span>Low-tide sandbar walk; back for the pool.</span></div><div class="row"><span class="lab e">Evening</span><span><b>Ra Beung Lay</b> &#8212; beachfront seafood, sunset &amp; a fire show.</span></div></div>
+  </div>
+</div><div class="day" data-region="krabi">
+  <button class="dhead" onclick="tog(this)" aria-expanded="false">
+    <span class="dnum">Day 6</span>
+    <span class="dtitle">Hong Islands lagoon</span>
+    <span class="stay">Holiday Inn Resort Ao Nang</span>
+    <span class="chev">+</span>
+  </button>
+  <div class="dbody">
+    <img class="dphoto" loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZPy-uaRpX8Fjw1EpS6H4Lnw1gH345doh31ssGLqdRaEV8JZfvDpF81ayprdbBau4UjBYm0q1rusE8HIUwnDt2Bqs0imtoQ_K9hLrVFHp-2eEf7amyM6rlhpFDitkzZLxh8NvWsQ0ygqF5OOa-M=s4800-w800-h600" alt="" onclick="lb(this.src)">
+    <div class="rows"><div class="row"><span class="lab m">Morning</span><span>Private longtails into the sheltered Hong lagoon &#8212; calm, easy snorkelling.</span></div><div class="row"><span class="lab l">Lunch</span><span>On the boat / island beach.</span></div><div class="row"><span class="lab a">Afternoon</span><span>Lagoon swim; grown-ups can climb the viewpoint. Back to the resort.</span></div><div class="row"><span class="lab e">Evening</span><span>Dinner on Ao Nang walking street.</span></div></div>
+  </div>
+</div><div class="day" data-region="lanta">
+  <button class="dhead" onclick="tog(this)" aria-expanded="false">
+    <span class="dnum">Day 7</span>
+    <span class="dtitle">Jungle pool, then over to Koh Lanta</span>
+    <span class="stay">Long Beach Chalet</span>
+    <span class="chev">+</span>
+  </button>
+  <div class="dbody">
+    <img class="dphoto" loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZOb8aVBrPqyFMoR396DKgyijATkuw2Ky2MggNjO0pBpIOPbFgFIgiJRK7IZqamUXL5RmG-sUVzsSabKoT4WiNUyPHehJqkclUTOzVdIdCok9RP9Zy96oj_9HXvUk3MIO4rD7-8ODrBl6up2vfJWfEMD_w=s4800-w800-h600" alt="" onclick="lb(this.src)">
+    <div class="rows"><div class="row"><span class="lab m">Morning</span><span>Check out; drive south, stop at the <b>Emerald Pool &amp; Hot Springs</b> for a jungle swim.</span></div><div class="row"><span class="lab l">Lunch</span><span>Local halal restaurant by Emerald Pool.</span></div><div class="row"><span class="lab a">Afternoon</span><span>On to Koh Lanta (short car-ferry); check in; toes in the sand for sunset.</span></div><div class="row"><span class="lab e">Evening</span><span>Beachfront seafood grill on Long Beach.</span></div></div>
+  </div>
+</div><div class="day" data-region="lanta">
+  <button class="dhead" onclick="tog(this)" aria-expanded="false">
+    <span class="dnum">Day 8</span>
+    <span class="dtitle">Koh Lanta &#8212; beach, bungalows &amp; diving</span>
+    <span class="stay">Long Beach Chalet</span>
+    <span class="chev">+</span>
+  </button>
+  <div class="dbody">
+    <img class="dphoto" loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZP1Gm8WvcovRcfiJ0xTv_muGqu8xAMOsyo8AlEnxZ2hOv2K6gCwcmxezUvq-OYx73Vk22gWLxHc8VaVWfh3rbqQWEY4qFlksJWT-kd6bLeAFqIv71lYEYBrwrY2fogyo6QDcBKzYermOfRV=s4800-w800-h600" alt="" onclick="lb(this.src)">
+    <div class="rows"><div class="row"><span class="lab m">Morning</span><span><b>Dive / snorkel day to Koh Haa</b> for the keen ones; others: beach &amp; pool.</span></div><div class="row"><span class="lab l">Lunch</span><span>On the dive boat / beachside caf&#233;.</span></div><div class="row"><span class="lab a">Afternoon</span><span>Calm swimming, massages, pottering the village.</span></div><div class="row"><span class="lab e">Evening</span><span>Stilt-house seafood in <b>Lanta Old Town</b> &#8212; or a beach BBQ.</span></div></div>
+  </div>
+</div><div class="day" data-region="lanta">
+  <button class="dhead" onclick="tog(this)" aria-expanded="false">
+    <span class="dnum">Day 9</span>
+    <span class="dtitle">Last island day</span>
+    <span class="stay">Long Beach Chalet</span>
+    <span class="chev">+</span>
+  </button>
+  <div class="dbody">
+    <img class="dphoto" loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZOSfj1bqzdxDZoPpUWemmrup9ldohyPhELhNVHia2tXU48vujYjZKi3M7hP-HSpGj5MOutJViHCdYqmeyj_rStfOTK4Tm2442setlb8l7QqwalcRpskH05r0vQrcPfkmt06b2Dx93Bh6Y5rpAk=s4800-w800-h600" alt="" onclick="lb(this.src)">
+    <div class="rows"><div class="row"><span class="lab m">Morning</span><span>Beach &#8212; or a final dive/snorkel.</span></div><div class="row"><span class="lab l">Lunch</span><span>Beachfront, feet in the sand.</span></div><div class="row"><span class="lab a">Afternoon</span><span>Last swim, light packing, sunset drinks.</span></div><div class="row"><span class="lab e">Evening</span><span>Beach BBQ &amp; fire show on Long Beach.</span></div></div>
+  </div>
+</div><div class="day" data-region="lanta">
+  <button class="dhead" onclick="tog(this)" aria-expanded="false">
+    <span class="dnum">Day 10</span>
+    <span class="dtitle">Fly home via Bangkok</span>
+    <span class="stay">&#8212; check out</span>
+    <span class="chev">+</span>
+  </button>
+  <div class="dbody">
+    
+    <div class="rows"><div class="row"><span class="lab m">Morning</span><span>Early start &#8212; minivans + ferry to Krabi airport (~2.5hrs), fly to Bangkok, connect home.</span></div></div>
+  </div>
+</div>
+  <div class="tip"><b>A few practical notes</b>
+    <ul>
+      <li><b>Diving:</b> Koh Haa is open &amp; superb over Easter; scuba is age 10+, under-10s snorkel or hit the pool.</li>
+      <li><b>Book ahead:</b> Supanniga, the Mahanakhon SkyWalk &amp; the dives all fill up; check in with the dive shop the day before.</li>
+      <li><b>Unicorn Caf&#233;</b> opens midday, shut Mondays; <b>Prachak</b> duck can sell out by evening &#8212; go early.</li>
+      <li><b>You&#8217;re dodging Songkran</b> &#8212; no price spikes, but book flights &amp; the Lanta bungalows a few months out.</li>
+    </ul>
+  </div>
+</section>
+
+<div class="foot">Photos via Google Maps contributors. Picks are suggestions; rates indicative, subject to season &amp; availability. &nbsp;&bull;&nbsp; Easter family trip</div>
+</div>
+
+<div id="lb" onclick="closeLb()"><span class="x">&times;</span><img id="lbimg" src="" alt=""></div>
+<script>
+function tog(btn){var d=btn.parentElement;var o=d.classList.toggle('open');btn.setAttribute('aria-expanded',o);}
+function filt(btn,f){document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+ document.querySelectorAll('.day').forEach(d=>{var show=(f==='all'||d.dataset.region===f);d.classList.toggle('hide',!show);});}
+function lb(src){var b=document.getElementById('lb');document.getElementById('lbimg').src=src;b.style.display='flex';}
+function closeLb(){document.getElementById('lb').style.display='none';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb();});
+</script>
+</body></html>
